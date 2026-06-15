@@ -1,0 +1,498 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stream Luci</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #0a0a0a;
+            color: #fff;
+            margin: 0;
+            padding: 0;
+        }
+        .nav-bar {
+            background-color: #0a0a0a;
+            padding: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .nav-bar img {
+            width: 100px;
+        }
+        .hero-section {
+            background-color: #0a0a0a;
+            padding: 5rem;
+            text-align: center;
+        }
+        .hero-section h1 {
+            font-size: 36px;
+            color: #8b5cf6;
+        }
+        .notice {
+            background-color: #1a1a1a;
+            padding: 1rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+        }
+        .pricing-cards {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .pricing-card {
+            background-color: #1a1a1a;
+            padding: 2rem;
+            border: 1px solid #2a2a2a;
+            border-radius: 10px;
+            margin: 1rem;
+            width: calc(25% - 2rem);
+            box-sizing: border-box;
+        }
+        .pricing-card h2 {
+            font-size: 18px;
+            margin-bottom: 1rem;
+        }
+        .pricing-card ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        .pricing-card li {
+            margin-bottom: 1rem;
+        }
+        .pricing-card button {
+            background-color: #8b5cf6;
+            color: #fff;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+        .pricing-card button:hover {
+            opacity: 0.9;
+        }
+        .popular-badge {
+            background-color: #8b5cf6;
+            color: #fff;
+            padding: 0.5rem 1rem;
+            border-radius: 10px;
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+        }
+        .password-popup {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            display: none;
+            justify-content: center;
+            align-items: center;
+        }
+        .password-popup input {
+            padding: 1rem;
+            border: none;
+            border-radius: 10px;
+        }
+        .password-popup button {
+            background-color: #8b5cf6;
+            color: #fff;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+        .tier-dashboard {
+            display: none;
+        }
+        .tier-dashboard.active {
+            display: block;
+        }
+        .tier-dashboard .welcome-message {
+            background-color: #1a1a1a;
+            padding: 2rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+        }
+        .category-section {
+            margin-bottom: 2rem;
+        }
+        .category-section h2 {
+            font-size: 18px;
+            margin-bottom: 1rem;
+        }
+        .video-cards {
+            display: flex;
+            overflow-x: auto;
+        }
+        .video-card {
+            background-color: #1a1a1a;
+            padding: 1rem;
+            border: 1px solid #2a2a2a;
+            border-radius: 10px;
+            margin: 1rem;
+            width: 200px;
+            box-sizing: border-box;
+        }
+        .video-card img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 10px 10px 0 0;
+        }
+        .video-card h3 {
+            font-size: 14px;
+            margin-bottom: 1rem;
+        }
+        .video-card button {
+            background-color: #8b5cf6;
+            color: #fff;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+        .video-card button:hover {
+            opacity: 0.9;
+        }
+        .footer {
+            background-color: #0a0a0a;
+            padding: 1rem;
+            text-align: center;
+            margin-top: 2rem;
+        }
+        .footer button {
+            background-color: #8b5cf6;
+            color: #fff;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+        .footer button:hover {
+            opacity: 0.9;
+        }
+        @media only screen and (max-width: 768px) {
+            .pricing-cards {
+                flex-direction: column;
+            }
+            .pricing-card {
+                width: 100%;
+                margin: 1rem 0;
+            }
+            .video-cards {
+                flex-direction: column;
+            }
+            .video-card {
+                margin: 1rem 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="nav-bar">
+        <img src="logo.png" alt="Stream Luci">
+    </div>
+    <div class="hero-section">
+        <h1>Access Premium Streaming Content</h1>
+    </div>
+    <div class="notice">
+        All tiers require a one-time $5 entry fee.
+    </div>
+    <div class="pricing-cards">
+        <div class="pricing-card">
+            <h2>Free Plan</h2>
+            <p>$0 per month + $5 one-time entry fee</p>
+            <ul>
+                <li>Limited free content</li>
+                <li>480p quality</li>
+                <li>1 device</li>
+                <li>Basic categories</li>
+            </ul>
+            <button onclick="showPasswordPopup('free')">Access Now</button>
+        </div>
+        <div class="pricing-card">
+            <h2>Basic Plan</h2>
+            <p>$5 per month + $5 one-time entry fee</p>
+            <ul>
+                <li>Basic video library</li>
+                <li>720p HD quality</li>
+                <li>1 device</li>
+                <li>4 categories</li>
+            </ul>
+            <button onclick="showPasswordPopup('basic')">Access Now</button>
+        </div>
+        <div class="pricing-card">
+            <div class="popular-badge">POPULAR</div>
+            <h2>Standard Plan</h2>
+            <p>$12 per month + $5 one-time entry fee</p>
+            <ul>
+                <li>Full video library</li>
+                <li>1080p Full HD</li>
+                <li>2 devices</li>
+                <li>All 6 categories</li>
+            </ul>
+            <button onclick="showPasswordPopup('standard')">Access Now</button>
+        </div>
+        <div class="pricing-card">
+            <h2>Premium Plan</h2>
+            <p>$29 per month + $5 one-time entry fee</p>
+            <ul>
+                <li>Unlimited everything</li>
+                <li>4K Ultra HD</li>
+                <li>4 devices</li>
+                <li>All categories</li>
+                <li>Priority support</li>
+            </ul>
+            <button onclick="showPasswordPopup('premium')">Access Now</button>
+        </div>
+    </div>
+    <div class="password-popup" id="password-popup">
+        <input type="password" id="password-input" placeholder="Enter password">
+        <button onclick="checkPassword()">Submit</button>
+    </div>
+    <div class="tier-dashboard" id="free-dashboard">
+        <div class="welcome-message">
+            Welcome to Free Plan
+        </div>
+        <div class="category-section">
+            <h2>Movies</h2>
+            <div class="video-cards">
+                <div class="video-card">
+                    <img src="movie1.png" alt="Movie 1">
+                    <h3>Movie 1</h3>
+                    <button onclick="watchVideo('movie1')">Watch Now</button>
+                </div>
+                <div class="video-card">
+                    <img src="movie2.png" alt="Movie 2">
+                    <h3>Movie 2</h3>
+                    <button onclick="watchVideo('movie2')">Watch Now</button>
+                </div>
+            </div>
+        </div>
+        <div class="category-section">
+            <h2>Series</h2>
+            <div class="video-cards">
+                <div class="video-card">
+                    <img src="series1.png" alt="Series 1">
+                    <h3>Series 1</h3>
+                    <button onclick="watchVideo('series1')">Watch Now</button>
+                </div>
+                <div class="video-card">
+                    <img src="series2.png" alt="Series 2">
+                    <h3>Series 2</h3>
+                    <button onclick="watchVideo('series2')">Watch Now</button>
+                </div>
+            </div>
+        </div>
+        <div class="category-section">
+            <h2>Anime</h2>
+            <div class="video-cards">
+                <div class="video-card">
+                    <img src="anime1.png" alt="Anime 1">
+                    <h3>Anime 1</h3>
+                    <button onclick="watchVideo('anime1')">Watch Now</button>
+                </div>
+                <div class="video-card">
+                    <img src="anime2.png" alt="Anime 2">
+                    <h3>Anime 2</h3>
+                    <button onclick="watchVideo('anime2')">Watch Now</button>
+                </div>
+            </div>
+        </div>
+        <div class="category-section">
+            <h2>Kids</h2>
+            <div class="video-cards">
+                <div class="video-card">
+                    <img src="kids1.png" alt="Kids 1">
+                    <h3>Kids 1</h3>
+                    <button onclick="watchVideo('kids1')">Watch Now</button>
+                </div>
+                <div class="video-card">
+                    <img src="kids2.png" alt="Kids 2">
+                    <h3>Kids 2</h3>
+                    <button onclick="watchVideo('kids2')">Watch Now</button>
+                </div>
+            </div>
+        </div>
+        <div class="category-section">
+            <h2>Sports</h2>
+            <div class="video-cards">
+                <div class="video-card">
+                    <img src="sports1.png" alt="Sports 1">
+                    <h3>Sports 1</h3>
+                    <button onclick="watchVideo('sports1')">Watch Now</button>
+                </div>
+                <div class="video-card">
+                    <img src="sports2.png" alt="Sports 2">
+                    <h3>Sports 2</h3>
+                    <button onclick="watchVideo('sports2')">Watch Now</button>
+                </div>
+            </div>
+        </div>
+        <div class="category-section">
+            <h2>Live TV</h2>
+            <div class="video-cards">
+                <div class="video-card">
+                    <img src="live1.png" alt="Live 1">
+                    <h3>Live 1</h3>
+                    <button onclick="watchVideo('live1')">Watch Now</button>
+                </div>
+                <div class="video-card">
+                    <img src="live2.png" alt="Live 2">
+                    <h3>Live 2</h3>
+                    <button onclick="watchVideo('live2')">Watch Now</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="tier-dashboard" id="basic-dashboard">
+        <div class="welcome-message">
+            Welcome to Basic Plan
+        </div>
+        <div class="category-section">
+            <h2>Movies</h2>
+            <div class="video-cards">
+                <div class="video-card">
+                    <img src="movie1.png" alt="Movie 1">
+                    <h3>Movie 1</h3>
+                    <button onclick="watchVideo('movie1')">Watch Now</button>
+                </div>
+                <div class="video-card">
+                    <img src="movie2.png" alt="Movie 2">
+                    <h3>Movie 2</h3>
+                    <button onclick="watchVideo('movie2')">Watch Now</button>
+                </div>
+            </div>
+        </div>
+        <div class="category-section">
+            <h2>Series</h2>
+            <div class="video-cards">
+                <div class="video-card">
+                    <img src="series1.png" alt="Series 1">
+                    <h3>Series 1</h3>
+                    <button onclick="watchVideo('series1')">Watch Now</button>
+                </div>
+                <div class="video-card">
+                    <img src="series2.png" alt="Series 2">
+                    <h3>Series 2</h3>
+                    <button onclick="watchVideo('series2')">Watch Now</button>
+                </div>
+            </div>
+        </div>
+        <div class="category-section">
+            <h2>Anime</h2>
+            <div class="video-cards">
+                <div class="video-card">
+                    <img src="anime1.png" alt="Anime 1">
+                    <h3>Anime 1</h3>
+                    <button onclick="watchVideo('anime1')">Watch Now</button>
+                </div>
+                <div class="video-card">
+                    <img src="anime2.png" alt="Anime 2">
+                    <h3>Anime 2</h3>
+                    <button onclick="watchVideo('anime2')">Watch Now</button>
+                </div>
+            </div>
+        </div>
+        <div class="category-section">
+            <h2>Kids</h2>
+            <div class="video-cards">
+                <div class="video-card">
+                    <img src="kids1.png" alt="Kids 1">
+                    <h3>Kids 1</h3>
+                    <button onclick="watchVideo('kids1')">Watch Now</button>
+                </div>
+                <div class="video-card">
+                    <img src="kids2.png" alt="Kids 2">
+                    <h3>Kids 2</h3>
+                    <button onclick="watchVideo('kids2')">Watch Now</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="tier-dashboard" id="standard-dashboard">
+        <div class="welcome-message">
+            Welcome to Standard Plan
+        </div>
+        <div class="category-section">
+            <h2>Movies</h2>
+            <div class="video-cards">
+                <div class="video-card">
+                    <img src="movie1.png" alt="Movie 1">
+                    <h3>Movie 1</h3>
+                    <button onclick="watchVideo('movie1')">Watch Now</button>
+                </div>
+                <div class="video-card">
+                    <img src="movie2.png" alt="Movie 2">
+                    <h3>Movie 2</h3>
+                    <button onclick="watchVideo('movie2')">Watch Now</button>
+                </div>
+            </div>
+        </div>
+        <div class="category-section">
+            <h2>Series</h2>
+            <div class="video-cards">
+                <div class="video-card">
+                    <img src="series1.png" alt="Series 1">
+                    <h3>Series 1</h3>
+                    <button onclick="watchVideo('series1')">Watch Now</button>
+                </div>
+                <div class="video-card">
+                    <img src="series2.png" alt="Series 2">
+                    <h3>Series 2</h3>
+                    <button onclick="watchVideo('series2')">Watch Now</button>
+                </div>
+            </div>
+        </div>
+        <div class="category-section">
+            <h2>Anime</h2>
+            <div class="video-cards">
+                <div class="video-card">
+                    <img src="anime1.png" alt="Anime 1">
+                    <h3>Anime 1</h3>
+                    <button onclick="watchVideo('anime1')">Watch Now</button>
+                </div>
+                <div class="video-card">
+                    <img src="anime2.png" alt="Anime 2">
+                    <h3>Anime 2</h3>
+                    <button onclick="watchVideo('anime2')">Watch Now</button>
+                </div>
+            </div>
+        </div>
+        <div class="category-section">
+            <h2>Kids</h2>
+            <div class="video-cards">
+                <div class="video-card">
+                    <img src="kids1.png" alt="Kids 1">
+                    <h3>Kids 1</h3>
+                    <button onclick="watchVideo('kids1')">Watch Now</button>
+                </div>
+                <div class="video-card">
+                    <img src="kids2.png" alt="Kids 2">
+                    <h3>Kids 2</h3>
+                    <button onclick="watchVideo('kids2')">Watch Now</button>
+                </div>
+            </div>
+        </div>
+        <div class="category-section">
+            <h2>Sports</h2>
+            <div class="video-cards">
+                <div class="video-card">
+                    <img src="sports1.png" alt="Sports 1">
+                    <h3>Sports 1</h3>
+                    <button onclick="watchVideo('sports1')">Watch Now</button>
+                </div>
+                <div class="video-card">
+                    <img src="sports2.png" alt="Sports 2">
+                    <h3>Sports 2</h3>
+                    <button onclick="watchVideo('sports2')">Watch Now</button>
+                </div>
+            </div>
+        </div>
